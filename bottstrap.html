@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bootstrap Madness 🤪</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <style>
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes rainbow {
+            0% { color: red; }
+            20% { color: orange; }
+            40% { color: yellow; }
+            60% { color: green; }
+            80% { color: blue; }
+            100% { color: purple; }
+        }
+        .bounce-btn {
+            animation: bounce 2s infinite;
+        }
+        .spin-btn:hover {
+            animation: spin 0.5s linear;
+        }
+        .rainbow-text {
+            animation: rainbow 3s infinite;
+            font-weight: bold;
+        }
+        .party-mode {
+            background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glitch {
+            position: relative;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            animation: glitch-effect 3s infinite;
+            color: #0ff;
+            z-index: -1;
+        }
+        .glitch::after {
+            animation: glitch-effect 2s infinite;
+            color: #f0f;
+            z-index: -2;
+        }
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+        .toilet-paper {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .dancing-cat {
+            font-size: 50px;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+        .modal-custom {
+            background: repeating-linear-gradient(45deg, #ff0000, #ff0000 10px, #ffffff 10px, #ffffff 20px);
+        }
+        .btn-dance {
+            transition: all 0.3s;
+        }
+        .btn-dance:hover {
+            transform: scale(1.2) rotate(5deg);
+            background-color: #ff00ff !important;
+        }
+    </style>
+</head>
+<body>
+<!-- Прикол: летающая туалетная бумага -->
+<div id="toiletPaper" style="display: none;">🧻</div>
+
+<nav class="navbar navbar-inverse navbar-fixed-top party-mode">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand rainbow-text" href="#" id="brandText">
+                <span class="glyphicon glyphicon-fire"></span>
+                BOOTSTRAP MADNESS 3000
+                <span class="glyphicon glyphicon-fire"></span>
+            </a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav">
+                <li class="active dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">
+                        Home <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="playSound('meow')">🏠 Дом, милый дом</a></li>
+                        <li><a href="#" onclick="playSound('fart')">🏠 Дом с привидениями</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="playSound('drum')">🏠 Дом вверх дном</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" onclick="playSound('phone')">📞 Kontakt (не звоните сюда)</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">
+                        🤔 Über uns (кто мы вообще?) <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="playSound('products')">📦 Продукты (которые мы съели)</a></li>
+                        <li><a href="#" onclick="playSound('places')">🌍 Места (где мы были пьяные)</a></li>
+                        <li><a href="#" onclick="playSound('partner')">💔 Партнеры (бывшие)</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="playSound('team')">👥 Команда (я и моя тень)</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <form class="navbar-form navbar-left" id="searchForm">
+                <div class="form-group has-feedback">
+                    <input type="text" class="form-control" placeholder="Ищите правду" id="searchInput">
+                    <span class="glyphicon glyphicon-search form-control-feedback"></span>
+                </div>
+                <button type="submit" class="btn btn-warning" onclick="playSound('search')">
+                    <span class="glyphicon glyphicon-question-sign"></span> Найти НЛО
+                </button>
+            </form>
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="#" onclick="activatePartyMode()">🎉 PARTY MODE</a></li>
+                <li><a href="#" onclick="toiletPaperStorm()">🧻 TP STORM</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container" style="margin-top: 70px;">
+    <!-- Зона для смешных сообщений -->
+    <div id="jokeContainer"></div>
+
+    <!-- Счетчик туалетной бумаги -->
+    <div class="well text-center" id="tpCounter" style="display: none;">
+        <h3>🧻 Туалетной бумаги использовано: <span id="tpCount">0</span> рулонов</h3>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-danger glitch" data-text="ОПАСНОСТЬ!">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <span class="glyphicon glyphicon-warning-sign"></span>
+                        ЗОНА ПОВЫШЕННОЙ СМЕШНОСТИ
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <!-- Nav tabs с приколами -->
+                    <ul id="myTabs" class="nav nav-pills nav-justified" role="tablist">
+                        <li role="presentation" class="active">
+                            <a href="#lorem" aria-controls="lorem" role="tab" data-toggle="tab" onclick="playSound('tab1')">
+                                <span class="glyphicon glyphicon-book"></span> Lorem Ipsum (скучно)
+                            </a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#cupcake" aria-controls="cupcake" role="tab" data-toggle="tab" onclick="playSound('tab2')">
+                                <span class="glyphicon glyphicon-gift"></span> Cupcake Ipsum (вкусно)
+                            </a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#pirate" aria-controls="pirate" role="tab" data-toggle="tab" onclick="playSound('tab3')">
+                                <span class="glyphicon glyphicon-flag"></span> Pirate Ipsum (пиратское)
+                            </a>
+                        </li>
+                        <li role="presentation">
+                            <a href="#meme" aria-controls="meme" role="tab" data-toggle="tab" onclick="playSound('tab4')">
+                                <span class="glyphicon glyphicon-music"></span> MEME IPSUM
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panes с юмором -->
+                    <div class="tab-content" style="padding: 20px; border: 5px dotted #ff0000; border-top: none;">
+                        <div role="tabpanel" class="tab-pane active" id="lorem">
+                            <h4 class="rainbow-text">Скучный Lorem Ipsum</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. НИКТО НЕ ЧИТАЕТ ЭТОТ ТЕКСТ.</p>
+                            <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. УЖЕ ЗАСНУЛ?</p>
+                            <button class="btn btn-danger" onclick="makeItFunny()">
+                                <span class="glyphicon glyphicon-flash"></span> СДЕЛАТЬ СМЕШНО
+                            </button>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="cupcake">
+                            <h4>🧁 Cupcake Ipsum</h4>
+                            <p>Cupcake ipsum dolor sit amet cookie dragée. Я ТОРТИК, СЪЕШЬ МЕНЯ!</p>
+                            <p>Bear claw marshmallow fruitcake candy chupa chups jelly-o marzipan.</p>
+                            <button class="btn btn-success" onclick="eatCupcake()">
+                                <span class="glyphicon glyphicon-cutlery"></span> СЪЕСТЬ ТОРТИК
+                            </button>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="pirate">
+                            <h4>🏴‍☠️ Pirate Ipsum</h4>
+                            <p>Yarr! Пиратская жизнь - лучшая жизнь!</p>
+                            <p>ho shrouds spirits boom mizzenmast yardarm...</p>
+                            <button class="btn btn-warning" onclick="walkThePlank()">
+                                <span class="glyphicon glyphicon-tint"></span> ПРОЙТИ ПО ДОСКЕ
+                            </button>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="meme">
+                            <h4>😹 Meme Ipsum</h4>
+                            <p>When you see Bootstrap code at 3 AM:</p>
+                            <div class="dancing-cat">😹😹😹</div>
+                            <p>TROLOLOLOLOL</p>
+                            <button class="btn btn-info" onclick="danceParty()">
+                                <span class="glyphicon glyphicon-headphones"></span> ТУСОВКА
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <span class="glyphicon glyphicon-hand-up"></span>
+                        КНОПКИ ДЛЯ НАСТОЯЩИХ СМЕЛЬЧАКОВ
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <!-- Смешные кнопки -->
+                    <div class="list-group">
+                        <button class="list-group-item list-group-item-danger bounce-btn" onclick="prankButton('danger')">
+                            <span class="glyphicon glyphicon-ban-circle"></span> НЕ НАЖИМАЙ (я серьезно)
+                        </button>
+                        <button class="list-group-item list-group-item-warning spin-btn" onclick="prankButton('warning')">
+                            <span class="glyphicon glyphicon-flash"></span> МОЖЕТ УДАРИТЬ ТОКОМ
+                        </button>
+                        <button class="list-group-item list-group-item-success" onclick="prankButton('success')">
+                            <span class="glyphicon glyphicon-ok"></span> НАЖМИ МЕНЯ (спойлер: ничего не будет)
+                        </button>
+                        <button class="list-group-item list-group-item-info" onclick="prankButton('info')">
+                            <span class="glyphicon glyphicon-info-sign"></span> Я ТОЖЕ КНОПКА (удивительно)
+                        </button>
+                        <button class="list-group-item list-group-item-primary" onclick="prankButton('primary')">
+                            <span class="glyphicon glyphicon-star"></span> КНОПКА СЮРПРИЗ
+                        </button>
+                    </div>
+
+                    <!-- Счетчик приколов -->
+                    <div class="alert alert-danger text-center">
+                        <h4>🤪 ПРИКОЛОВ СЕГОДНЯ: <span id="jokeCounter">0</span></h4>
+                        <div class="progress">
+                            <div id="jokeProgress" class="progress-bar progress-bar-striped active" role="progressbar" style="width: 0%">
+                                УРОВЕНЬ СМЕХА
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки для вечеринки -->
+                    <div class="btn-group-vertical" style="width: 100%;">
+                        <button class="btn btn-danger btn-dance" onclick="playSound('fart')">
+                            <span class="glyphicon glyphicon-cloud"></span> ПУКНУТЬ
+                        </button>
+                        <button class="btn btn-warning btn-dance" onclick="playSound('scream')">
+                            <span class="glyphicon glyphicon-volume-up"></span> ЗАКРИЧАТЬ
+                        </button>
+                        <button class="btn btn-success btn-dance" onclick="playSound('laugh')">
+                            <span class="glyphicon glyphicon-heart"></span> ПОСМЕЯТЬСЯ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма с приколом -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <span class="glyphicon glyphicon-lock"></span>
+                        СЕКРЕТНАЯ ФОРМА (не говори никому)
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <form id="funnyForm">
+                        <div class="form-group">
+                            <label>👤 ТВОЕ СЕКРЕТНОЕ ИМЯ:</label>
+                            <input type="text" class="form-control" id="secretName" placeholder="Например, Бэтмен">
+                        </div>
+                        <div class="form-group">
+                            <label>🔑 СУПЕР-ПАРОЛЬ:</label>
+                            <input type="password" class="form-control" id="secretPassword" placeholder="12345 (смешно)">
+                        </div>
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" id="agreeToNonsense"> Я согласен на глупости
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" onclick="return processFunnyForm()">
+                            <span class="glyphicon glyphicon-send"></span> ВОЙТИ В МАТРИЦУ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <span class="glyphicon glyphicon-user"></span>
+                        КОМАНДА МЕЧТЫ (нет)
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Имя</th>
+                                <th>Фамилия</th>
+                                <th>Кличка</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="playSound('trumpet')">
+                                <td>1</td>
+                                <td>Марк</td>
+                                <td>Отто</td>
+                                <td>@mdo</td>
+                                <td><span class="label label-danger">БОСС</span></td>
+                            </tr>
+                            <tr onclick="playSound('drum')">
+                                <td>2</td>
+                                <td>Джейкоб</td>
+                                <td>Торнтон</td>
+                                <td>@fat</td>
+                                <td><span class="label label-warning">ТОЛСТЫЙ</span></td>
+                            </tr>
+                            <tr onclick="playSound('cat')">
+                                <td>3</td>
+                                <td>Ларри</td>
+                                <td>Птица</td>
+                                <td>@twitter</td>
+                                <td><span class="label label-success">ЧИРИКАЕТ</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Финальный прикол -->
+    <div class="alert alert-warning alert-dismissible fade in" role="alert" id="endJoke">
+        <button type="button" class="close" data-dismiss="alert">
+            <span aria-hidden="true">×</span>
+        </button>
+        <h4 class="rainbow-text">
+            <span class="glyphicon glyphicon-ok-circle"></span>
+            ТЫ ДОШЕЛ ДО КОНЦА! ПОЗДРАВЛЯЮ! ТЫ ГЕРОЙ!
+        </h4>
+        <p>В награду получи кота:</p>
+        <div class="dancing-cat">😺😺😺</div>
+        <button class="btn btn-success" onclick="finalSurprise()">
+            <span class="glyphicon glyphicon-gift"></span> ПОЛУЧИТЬ ПРИЗ
+        </button>
+    </div>
+</div>
+
+<!-- Аудио элементы (используем Web Audio API для генерации звуков) -->
+<script>
+    // Счетчики
+    let jokeCount = 0;
+    let tpCount = 0;
+    let partyMode = false;
+
+    // Функция генерации звуков (без реальных файлов)
+    function playSound(type) {
+        jokeCount++;
+        updateJokeCounter();
+
+        // Генерируем "звуки" через alert (смешно)
+        let sounds = {
+            'fart': 'ПУК 💨',
+            'meow': 'МЯУ 😺',
+            'scream': 'ААААА 😱',
+            'laugh': 'ХАХАХАХА 😂',
+            'drum': 'БАРАБАННАЯ ДРОБЬ 🥁',
+            'trumpet': 'ТУ-ТУ-ТУ-ТУ 📯',
+            'cat': 'КОТ ГОВОРИТ МЯУ',
+            'phone': 'ДЗЫНЬ-ДЗЫНЬ, АЛЛО? 📞',
+            'search': 'ИЩУ НЛО... НЕ НАШЕЛ 🛸',
+            'tab1': 'ВКЛАДКА 1 - СКУКОТИЩА',
+            'tab2': 'ВКЛАДКА 2 - ВКУСНОТИЩА',
+            'tab3': 'ВКЛАДКА 3 - ПИРАТИЩА',
+            'tab4': 'ВКЛАДКА 4 - МЕМАСИКИ',
+            'products': 'ВСЕ ПРОДУКТЫ СЪЕЛИ 🍔',
+            'places': 'МЫ БЫЛИ ТУТ... НО НЕ ПОМНИМ ГДЕ',
+            'partner': 'БЫВШАЯ... БОЛЬНАЯ ТЕМА',
+            'team': 'КОМАНДА: Я, МОЙ КОТ И ТЕНЬ'
+        };
+
+        if(sounds[type]) {
+            showJoke(sounds[type]);
+        }
+    }
+
+    // Показать шутку
+    function showJoke(text) {
+        let jokeDiv = $('<div class="alert alert-success alert-dismissible fade in" role="alert">' +
+            '<button type="button" class="close" data-dismiss="alert"><span>×</span></button>' +
+            '<span class="glyphicon glyphicon-volume-up"></span> 🔊 ' + text +
+            '</div>');
+
+        $('#jokeContainer').append(jokeDiv);
+
+        setTimeout(function() {
+            jokeDiv.fadeOut(500, function() {
+                $(this).remove();
+            });
+        }, 2000);
+    }
+
+    // Обновить счетчик
+    function updateJokeCounter() {
+        $('#jokeCounter').text(jokeCount);
+        let progress = Math.min(100, jokeCount * 5);
+        $('#jokeProgress').css('width', progress + '%').text('УРОВЕНЬ СМЕХА ' + progress + '%');
+
+        if(jokeCount % 10 === 0) {
+            alert('🎉 ТЫ НАЖАЛ ' + jokeCount + ' РАЗ! ТЫ БЕЗУМЕН! 🎉');
+        }
+    }
+
+    // Кнопки-приколы
+    function prankButton(type) {
+        playSound('fart');
+
+        let messages = {
+            'danger': '⚠️ Я ЖЕ ПРОСИЛ НЕ НАЖИМАТЬ! ТЕПЕРЬ БУДЕТ БУМ!',
+            'warning': '⚡ БЗЗЗЗЗЗЗ... ТОК ПРОШЕЛ... ТЫ ЕЩЕ ЖИВ?',
+            'success': '😐 Я ЖЕ ГОВОРИЛ - НИЧЕГО НЕ БУДЕТ. А ТЫ НАЖАЛ.',
+            'info': '🤔 НУ ЧТО? УДИВЛЕН? Я ТОЖЕ.',
+            'primary': '🎁 СЮРПРИЗ! ТЫ ВЫИГРАЛ... НИЧЕГО!'
+        };
+
+        showJoke(messages[type]);
+
+        // Случайный прикол
+        if(Math.random() > 0.7) {
+            document.body.style.transform = 'rotate(' + Math.random() * 10 + 'deg)';
+            setTimeout(() => {
+                document.body.style.transform = '';
+            }, 1000);
+        }
+    }
+
+    // Туалетная бумага
+    function toiletPaperStorm() {
+        playSound('scream');
+        $('#tpCounter').show();
+
+        for(let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                tpCount++;
+                $('#tpCount').text(tpCount);
+
+                let tp = $('<div class="toilet-paper" style="left: ' + Math.random() * 100 + '%; top: ' + Math.random() * 100 + '%; font-size: ' + (20 + Math.random() * 30) + 'px;">🧻</div>');
+                $('body').append(tp);
+
+                setTimeout(() => {
+                    tp.remove();
+                }, 2000);
+            }, i * 200);
+        }
+
+        showJoke('🧻 ТУАЛЕТНАЯ БУМАГА ВСЮДУ! СПАСАЙСЯ!');
+    }
+
+    // Party mode
+    function activatePartyMode() {
+        playSound('drum');
+        partyMode = !partyMode;
+
+        if(partyMode) {
+            $('body').addClass('party-mode');
+            $('.navbar').removeClass('party-mode').addClass('party-mode');
+            showJoke('🎉 PARTY MODE ACTIVATED! ТУСУЕМ! 🎉');
+
+            // Мигаем всеми цветами
+            setInterval(() => {
+                $('*').each(function() {
+                    if(Math.random() > 0.9) {
+                        $(this).css('background-color', 'rgb(' + Math.random()*255 + ',' + Math.random()*255 + ',' + Math.random()*255 + ')');
+                    }
+                });
+            }, 500);
+        } else {
+            $('body').removeClass('party-mode');
+            $('.navbar').removeClass('party-mode');
+            showJoke('😴 PARTY MODE DEACTIVATED... ГРУСТНО...');
+        }
+    }
+
+    // Съесть тортик
+    function eatCupcake() {
+        playSound('laugh');
+        showJoke('🧁 НЯМ-НЯМ! ТОРТИК БЫЛ ВКУСНЫМ! ТЕПЕРЬ ЖИВОТ БОЛИТ...');
+
+        let cupcake = $('<div style="position: fixed; left: 50%; top: 50%; font-size: 100px; z-index: 9999;">🧁</div>');
+        $('body').append(cupcake);
+
+        setTimeout(() => {
+            cupcake.remove();
+        }, 2000);
+    }
+
+    // Пройти по доске
+    function walkThePlank() {
+        playSound('scream');
+        showJoke('🏊‍♂️ БУЛТЫХ! ТЫ УПАЛ В ВОДУ! ТАМ АКУЛЫ... ИЗ БУТСТРАПА!');
+    }
+
+    // Танцевальная вечеринка
+    function danceParty() {
+        playSound('drum');
+
+        for(let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                $('.dancing-cat').css('transform', 'rotate(' + (i * 72) + 'deg)');
+            }, i * 200);
+        }
+
+        showJoke('💃 ТАНЦУЮТ ВСЕ! ДАЖЕ БУТСТРАП ПЛЯШЕТ!');
+    }
+
+    // Сделать скучный текст смешным
+    function makeItFunny() {
+        playSound('laugh');
+        $('#lorem p').first().html('ЖИЛ-БЫЛ Lorem Ipsum... И ВСЕ БЫЛО СКУЧНО... НО ВДРУГ... БАЦ! ЮМОР!');
+        showJoke('✨ СКУЧНЫЙ ТЕКСТ СТАЛ СМЕШНЫМ! МАГИЯ!');
+    }
+
+    // Обработка смешной формы
+    function processFunnyForm() {
+        let name = $('#secretName').val() || 'АНОНИМУС';
+        let password = $('#secretPassword').val() || 'ПАРОЛЬ НЕ ВВЕЛ';
+        let agree = $('#agreeToNonsense').is(':checked');
+
+        if(!agree) {
+            alert('ТЫ НЕ СОГЛАСИЛСЯ НА ГЛУПОСТИ! А БЕЗ ГЛУПОСТЕЙ НЕЛЬЗЯ!');
+            playSound('fart');
+            return false;
+        }
+
+        playSound('trumpet');
+        alert('🤡 ПРИВЕТ, ' + name + '! ТВОЙ ПАРОЛЬ "' + password + '" - СУПЕР НАДЕЖНЫЙ! ДАННЫЕ УКРАДЕНЫ!');
+        showJoke('🔓 ТЕПЕРЬ ВСЯ ТВОЯ ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ У КИТАЙЦЕВ!');
+
+        return false;
+    }
+
+    // Финальный сюрприз
+    function finalSurprise() {
+        playSound('laugh');
+
+        for(let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                $('body').append('<div style="position: fixed; left: ' + Math.random() * 100 + '%; top: ' + Math.random() * 100 + '%; font-size: 30px;">🎉</div>');
+            }, i * 50);
+        }
+
+        setTimeout(() => {
+            $('body').find('div:contains("🎉")').remove();
+        }, 3000);
+
+        alert('🎁 ТЫ ВЫИГРАЛ ГЛАВНЫЙ ПРИЗ: ВИРТУАЛЬНОГО КОТА! ПОГЛАДЬ ЕГО!');
+    }
+
+    // Инициализация
+    $(document).ready(function() {
+        $('#brandText').click(function() {
+            playSound('cat');
+            alert('НЕ ТРОГАЙ ЛОГОТИП! ОНО КУСАЕТСЯ!');
+        });
+
+        // Случайные приколы при движении мыши
+        $(document).mousemove(function(e) {
+            if(Math.random() > 0.99) {
+                playSound('meow');
+            }
+        });
+    });
+</script>
+
+<!-- Подключение Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+</body>
+</html>
